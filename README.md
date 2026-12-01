@@ -26,7 +26,7 @@ logEvent({
 })
 ```
 
-A valid call returns `{ ok: true }` after writing one info record with
+A valid call returns `{ ok: true }` after emitting one info record. The record contains
 `[Redacted]` in both protected fields. The event and request ID are preserved.
 Timestamps, PID and hostname are disabled. Invalid input returns
 `{ error: 'INVALID_INPUT' }` without logging or echoing the input. A sink error
@@ -37,13 +37,14 @@ all leaves must be strings, and each prototype must be `Object.prototype` or
 `null`. The logger rejects extra or missing keys, arrays, symbols and accessors.
 It builds a fresh object for Pino and leaves the input unchanged.
 
-Only ordinary JSON-derived objects are in scope. Treat the event and request ID
-as nonsensitive because they appear verbatim in logs. The redaction contract
+Only ordinary JSON-derived objects are in scope. Use nonsensitive values for
+the event and request ID because they appear verbatim in logs. The redaction contract
 covers only the two declared fields.
 
 ## Run the checks
 
-From the repository root, using Node.js and npm:
+Run these commands from the repository root with Node.js and npm. The checks
+were verified with Node.js 24.14.1 and npm 11.11.0.
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
