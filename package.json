@@ -1,0 +1,7 @@
+{
+  "name": "synthetic-pino-redaction-contract",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "test": "node --test --test-concurrency=1 redaction.test.cjs" },
+  "dependencies": { "pino": "9.14.0" }
+}
